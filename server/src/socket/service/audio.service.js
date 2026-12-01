@@ -1,0 +1,67 @@
+
+const rooms = new Map();
+
+const addRoom = (roomId) => {
+    rooms.set(roomId, {
+        song: null,
+        isPlaying: false,
+        position: 0,
+        updatedAt: Date.now()
+    });
+}
+
+const getRoom = (roomId) => {
+    return rooms.get(roomId);
+}
+
+const addSong = (roomId, file) => {
+    const room = getRoom(roomId);
+    const now = Date.now();
+    if(room) {
+        room.song = file,
+        room.isPlaying = false,
+        room.position = 0,
+        room.updatedAt = now
+    }
+
+}
+
+const updatePlayBackState = (roomId, updates) => {
+    const room = getRoom(roomId);
+    const now = Date.now();
+    if (room) {
+        if(room.isPlaying) {
+            room.position += (now - room.updatedAt) / 1000;
+        }
+
+        room.isPlaying = updates.isPlaying ?? room.isPlaying;
+        room.position = updates.position ?? room.position;
+        room.updatedAt = now;
+    }
+
+    return getPlayBackState(roomId);
+}
+
+const getPlayBackState = (roomId) => {
+    const room = getRoom(roomId);
+    let position = room.position;
+
+    if (room.isPlaying) {
+        position += (Date.now() - room.updatedAt) / 1000;
+    }
+
+    return {
+        song: room.song,
+        isPlaying: room.isPlaying,
+        position,
+        serverTime: Date.now()
+    };
+}
+
+export default {
+    addRoom,
+    getRoom,
+    addSong,
+    updatePlayBackState,
+    getPlayBackState
+};
