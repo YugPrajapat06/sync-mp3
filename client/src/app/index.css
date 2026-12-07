@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@layer utilities{
+    .cd_animation {
+        animation: cd_animation linear 5s infinite;
+    }
+
+    @keyframes cd_animation {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .remove_scrollbar {
+        scrollbar-width: none;
+    }
+}
