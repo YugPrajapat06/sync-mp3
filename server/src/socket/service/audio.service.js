@@ -11,26 +11,32 @@ const addRoom = (roomId) => {
 }
 
 const getRoom = (roomId) => {
+    console.log("Room id : ", roomId)
     return rooms.get(roomId);
 }
 
 const addSong = (roomId, file) => {
     const room = getRoom(roomId);
+    console.log("Add song check in service: ",file)
     const now = Date.now();
-    if(room) {
+    if (room) {
         room.song = file,
-        room.isPlaying = false,
-        room.position = 0,
-        room.updatedAt = now
+            room.isPlaying = false,
+            room.position = 0,
+            room.updatedAt = now
     }
 
 }
 
 const updatePlayBackState = (roomId, updates) => {
     const room = getRoom(roomId);
+    if (!room) {
+        addRoom(roomId);
+        room = getRoom(roomId);
+    }
     const now = Date.now();
     if (room) {
-        if(room.isPlaying) {
+        if (room.isPlaying) {
             room.position += (now - room.updatedAt) / 1000;
         }
 

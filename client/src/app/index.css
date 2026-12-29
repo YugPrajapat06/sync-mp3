@@ -17,4 +17,23 @@
     .remove_scrollbar {
         scrollbar-width: none;
     }
+
+    .slide-animation {
+        animation: slide_animation linear 1s infinite;
+    }
+
+    @keyframes slide_animation {
+        0% {
+            left: -10%;
+            background-color: rgb(195, 0, 255);
+        }
+        50% {
+            left: 100%;
+            background-color: rgb(195, 0, 255);
+        }
+        100% {
+            left: -10%;
+            background-color: rgb(255, 38, 0);
+        }
+    }
 }

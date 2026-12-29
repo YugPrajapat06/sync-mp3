@@ -1,18 +1,78 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import sync_bg from '../../../assets/sync_bg.jpg'
+import { useDispatch, useSelector } from 'react-redux'
+import { useNavigate } from 'react-router'
+import { useAuth } from '../hooks/useAuth.js'
+import { setError } from '../slices/auth.slice.js'
+
 
 const Register = () => {
+
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [validationError, setValidationError] = useState(null)
+
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const { handleRegister } = useAuth();
+  const { error, loading} = useSelector((state) => state.auth);
+
+  useEffect(()=>{
+    dispatch(setError(null))
+    setValidationError('')
+  },[dispatch])
+
+  const handleSubmit = async(e) => {
+    e.preventDefault();
+    setValidationError('')
+
+    if(!name || !email){
+      setValidationError('Name and Email both are required')
+      return
+    }
+
+    const success = await handleRegister({ name, email })
+
+    if(success){
+      setValidationError('')
+      dispatch(setError(null))
+      setName('')
+      setEmail('')
+      navigate('/')
+    }
+
+  }
+
   return (
     <div className='relative h-screen w-screen overflow-hidden flex justify-center items-center'>
-      <img className='h-100 w-100 lg:h-[80vh] lg:w-[80vh] rounded-full object-cover' src="https://i.pinimg.com/1200x/cc/71/bd/cc71bd65eb8036853a2d570e381619c6.jpg" alt="" />
-      <div className='absolute bottom-[0%] right-[0%] h-1/3 md:h-fit lg:h-fit w-full bg-black/20 backdrop-blur-lg shadow-[inset_0px_0px_10px_white] flex justify-start p-4'>
-        <div className='w-1/3 flex flex-col justify-center items-center text-center border-r border-white/10'>
-          <h1 className='text-white font-semibold text-xl md:text-3xl lg:text-6xl uppercase tracking-widest'>Register <br /> Yourself</h1>
+      <img className='h-full w-full object-cover' src={sync_bg} alt="" />
+      <div className='absolute h-120 w-100 flex flex-col justify-start items-center gap-8 bg-white/10 backdrop-blur-2xl rounded-2xl p-4'>
+        <div className='w-full flex flex-col justify-center items-center'>
+          <h1 className='text-2xl font-semibold [text-shadow:2px_2px_8px_#9333ea]'>Register Yourself</h1>
+          <p className='text-white/80 text-center mt-2'>
+            Welcome! Please enter your details to create an account.
+          </p>
         </div>
-        <form className='w-2/3 lg:w-1/2 flex flex-col justify-start items-start gap-2 p-4'>
-          <input className='p-2 w-full border border-white text-white text-sm lg:text-base' type="text" placeholder='Enter Name' />
-          <input className='p-2 w-full border border-white text-white text-sm lg:text-base' type="email" placeholder='Enter Email' />
-          <button className='text-white bg-white/10 px-4 py-2 w-full rounded-xl text-sm lg:text-base' type="submit">Submit</button>
+
+        <form onSubmit={handleSubmit} className='w-full h-full flex flex-col justify-start items-center gap-4 px-4' action="">
+          <input onChange={(e)=> setName(e.target.value)} type="text" placeholder='Name' className='bg-white/20 text-white w-full placeholder:text-white/60 border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500 p-2 rounded-md' />
+          <input onChange={(e)=> setEmail(e.target.value)} type="email" placeholder='Email' className='bg-white/20 text-white w-full placeholder:text-white/60 border border-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500 p-2 rounded-md' />
+          <button disabled={loading} className='bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-8 rounded-md active:scale-95' type="submit">
+            {loading ? 'Processing ..' : 'Register'}
+          </button>
+          <div className='text-red-500 w-full h-fit text-sm text-center mt-4'>
+            {
+              (validationError || error) && <div className='h-fit w-full px-4 py-2 bg-red-500/20 rounded-md'>
+                {validationError || error}
+              </div>
+            }
+          </div>
+
+          <div className='absolute bottom-[10%] text-white/80 text-center mt-2'>
+            Already have an account? <a href="/login" className='text-red-500 hover:underline'>Login here</a>
+          </div>
         </form>
+
       </div>
     </div>
   )

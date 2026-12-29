@@ -5,6 +5,7 @@ const audioHandler = (audioNamespace, socket) => {
 
     socket.on("join-room", (roomId, callback) => {
         
+        console.log("Join Room Event Received:", roomId);
         if (typeof roomId !== "string" || !roomId.trim()) {
             return callback?.({
                 message: "Invalid room ID",
@@ -21,6 +22,9 @@ const audioHandler = (audioNamespace, socket) => {
 
         const state = audioService.getPlayBackState(roomId);
 
+        console.log("Check state in handler : ", state);
+        
+
         socket.emit("audio-state", state);
 
         callback?.({
@@ -28,6 +32,13 @@ const audioHandler = (audioNamespace, socket) => {
             success: true,
             roomId
         })
+    })
+
+    socket.on("get-state", () => {
+        const roomId = socket.data.roomId;
+        if(!roomId) return;
+        const state = audioService.getPlayBackState(roomId);
+        audioNamespace.to(roomId).emit("audio-state", state);
     })
 
 

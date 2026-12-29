@@ -3,6 +3,7 @@ import crypto from 'crypto';
 import audioService from "../socket/service/audio.service.js";
 import userModel from "../models/user.model.js";
 
+
 const createRoom = async (req, res) => {
     const { name } = req.body
     const { userId } = req.user
@@ -11,7 +12,7 @@ const createRoom = async (req, res) => {
 
         const room = await roomModel.create({
             name,
-            roomId
+            roomId  
         })
 
         const user = await userModel.findById(userId)
@@ -20,7 +21,7 @@ const createRoom = async (req, res) => {
         user.roomId = room._id
         await user.save()
 
-        room.host = user.name
+        room.host = user._id
         await room.save()
 
         audioService.addRoom(roomId);
@@ -44,7 +45,7 @@ const getRoom = async (req, res) => {
     const { id } = req.params;
 
     try {
-        const room = await roomModel.findById(id)
+        const room = await roomModel.findById(id).populate('host')
 
         if (!room) {
             return res.status(404).json({
@@ -107,6 +108,8 @@ const addSong = async (req, res) => {
         const { roomId } = req.params
         const song = req.file
 
+        console.log("Song check in controller : ", song);
+        
         audioService.addSong(roomId, song);
 
         return res.status(200).json({
