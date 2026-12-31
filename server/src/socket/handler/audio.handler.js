@@ -34,6 +34,18 @@ const audioHandler = (audioNamespace, socket) => {
         })
     })
 
+    socket.on("get-listeners" , async()=>{
+        console.log("listeners working ")
+        const roomId = socket.data.roomId;
+        const sockets = await audioNamespace.in(roomId).fetchSockets();
+        const state = audioService.updatePlayBackState(roomId, {
+            listeners: sockets.length
+        });
+        console.log("Socket LEngth : ", sockets.length)
+
+        audioNamespace.to(roomId).emit("audio-state", state);
+    })
+
     socket.on("get-state", () => {
         const roomId = socket.data.roomId;
         if(!roomId) return;
