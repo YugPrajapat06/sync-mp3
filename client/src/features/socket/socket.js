@@ -1,6 +1,6 @@
 import { io } from 'socket.io-client';
 
-const socket = io("http://localhost:3000/audio", {
+const socket = io('/audio', {
     autoConnect: false
 });
 
