@@ -60,10 +60,11 @@ const audioHandler = (audioNamespace, socket) => {
         if (!roomId || !Number.isFinite(position) || position < 0) {
             return
         }
-
+        const delay = Date.now() + 4000;
         const state = audioService.updatePlayBackState(roomId, {
             isPlaying: true,
-            position
+            position,
+            delay
         });
 
         audioNamespace.to(roomId).emit("audio-state", state);

@@ -7,7 +7,8 @@ const addRoom = (roomId) => {
         isPlaying: false,
         position: 0,
         updatedAt: Date.now(),
-        listeners: null
+        listeners: null,
+        delay: 0
     });
 }
 
@@ -44,7 +45,8 @@ const updatePlayBackState = (roomId, updates) => {
         room.isPlaying = updates.isPlaying ?? room.isPlaying;
         room.position = updates.position ?? room.position;
         room.updatedAt = now;
-        room.listeners = updates.listeners
+        room.listeners = updates.listeners;
+        room.delay = updates.delay
     }
 
     return getPlayBackState(roomId);
@@ -63,7 +65,8 @@ const getPlayBackState = (roomId) => {
         isPlaying: room.isPlaying,
         position,
         serverTime: Date.now(),
-        listeners: room.listeners
+        listeners: room.listeners,
+        delay: room.delay
     };
 }
 

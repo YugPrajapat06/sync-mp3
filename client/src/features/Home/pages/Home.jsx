@@ -26,6 +26,7 @@ const Home = () => {
   const [listeners, setListeners] = useState(1)
   const [audio, setAudio] = useState(null)
   const [audioUrl, setAudioUrl] = useState(null)
+  const [delay, setDelay] = useState(0)
   const [roomId, setRoomId] = useState('')
   const [joined, setJoined] = useState(false)
   const [connected, setConnected] = useState(false)
@@ -105,7 +106,7 @@ const Home = () => {
       console.log("Audio State:", state);
       setPlayState(state.isPlaying);
       setListeners(state.listeners)
-
+      setDelay(state.delay)
       const song = state.song;
 
       if (!song) return;
@@ -178,10 +179,16 @@ const Home = () => {
 
     try {
       const audioElement = audioRef.current
-      await audioElement.play();
 
       socket.emit("play-audio", audioElement.currentTime);
-      setPlayState(true);
+      const startAfter = delay - Date.now()
+
+      setTimeout(async () => {
+        await audioElement.play();
+        setPlayState(true);
+
+      }, Math.max(0, startAfter))
+
 
     } catch (error) {
       console.error("Unable to play audio:", error);
