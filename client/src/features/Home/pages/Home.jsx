@@ -139,16 +139,23 @@ const Home = () => {
 
         audioElement.currentTime = targetPosition;
 
+        const remainingTime = Math.max(0, state.delay - Date.now());
         if (state.isPlaying) {
-          try {
-            setTimeout(async () => {
+          setTimeout(async () => {
+            try {
               await audioElement.play();
-            }, Math.max(0, state.delay - Date.now()))
-          } catch (error) {
-            console.error("Audio playback failed:", error);
-          }
+            } catch (error) {
+              console.error("Audio playback failed:", error);
+            }
+          }, remainingTime);
         } else {
-          audioElement.pause();
+          setTimeout(async () => {
+            try {
+              await audioElement.pause();
+            } catch (error) {
+              console.error("Audio playback failed:", error);
+            }
+          }, remainingTime);
         }
       };
 
