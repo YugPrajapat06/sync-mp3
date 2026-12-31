@@ -225,21 +225,21 @@ const Home = () => {
 
           <div className='flex w-full flex-1 flex-col gap-5 px-5 py-5 sm:px-8 lg:gap-6 lg:overflow-y-auto lg:px-8 lg:py-7'>
             <div className='grid grid-cols-2 gap-3'>
-              <div className='min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] p-4'>
+              <div className='min-w-0 rounded-2xl border border-white/10 bg-white/4 p-4'>
                 <p className='text-xs uppercase tracking-wider text-white/40'>Host</p>
                 <p className='mt-1 truncate font-medium'>{currentRoom.host?.name || currentRoom.name}</p>
               </div>
-              <div className='min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] p-4'>
+              <div className='min-w-0 rounded-2xl border border-white/10 bg-white/4 p-4'>
                 <p className='text-xs uppercase tracking-wider text-white/40'>Listeners</p>
                 <p className='mt-1 font-medium'>{listeners || 1}</p>
               </div>
-              <div className='col-span-2 min-w-0 rounded-2xl border border-white/10 bg-white/[0.04] p-4'>
+              <div className='col-span-2 min-w-0 rounded-2xl border border-white/10 bg-white/4 p-4'>
                 <p className='text-xs uppercase tracking-wider text-white/40'>Now playing</p>
                 <p className='mt-1 truncate font-medium'>{audio ? audio.originalname : "No song uploaded"}</p>
               </div>
             </div>
 
-            <div className='rounded-2xl border border-white/10 bg-white/[0.04] p-2'>
+            <div className='rounded-2xl border border-white/10 bg-white/4 p-2'>
               <button onClick={() => audioInput.current.click()} className='flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-400 px-4 py-3 font-semibold text-[#07110e] transition hover:bg-emerald-300 active:scale-[0.99]'>
                 <SixteenthNotes className='h-5 w-5' /> Upload Song
               </button>
@@ -251,7 +251,7 @@ const Home = () => {
               />
             </div>
 
-            <div className='flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:gap-5'>
+            <div className='flex items-center gap-4 rounded-2xl border border-white/10 bg-white/4 p-4 sm:gap-5'>
               <div className='min-w-0 flex-1 overflow-hidden'>
                 <p className='text-xs uppercase tracking-wider text-white/40'>{playState ? 'Playing' : 'Paused'}</p>
                 <p className='mt-1 truncate font-medium'>{audio ? audio.originalname : "No file selected"}</p>
@@ -294,7 +294,7 @@ const Home = () => {
               <p className='mt-3 max-w-md text-sm leading-6 text-white/55 sm:text-base'>Create a listening room or join your friends to enjoy music in sync.</p>
             </div>
 
-            <div className='flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5'>
+            <div className='flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/4 p-4 sm:p-5'>
               <button onClick={() => {
                 HandleCreateRoomFnc()
               }} className='min-h-12 w-full rounded-xl bg-emerald-400 px-4 py-3 font-semibold text-[#07110e] transition hover:bg-emerald-300 active:scale-[0.99]'>
@@ -317,9 +317,9 @@ const Home = () => {
         </section>
       )}
 
-      <section aria-label='Music artwork' className='relative flex min-h-[300px] w-full flex-1 items-center justify-center overflow-hidden bg-[#101721] sm:min-h-[380px] lg:h-full lg:min-h-0 lg:w-[58%]'>
+      <section aria-label='Music artwork' className='relative flex min-h-75 w-full flex-1 items-center justify-center overflow-hidden bg-[#101721] sm:min-h-95 lg:h-full lg:min-h-0 lg:w-[58%]'>
         <img className='absolute inset-0 h-full w-full object-cover opacity-60' src="https://i.pinimg.com/736x/f3/eb/f2/f3ebf21e5b270bcade40b65f3c66b6ef.jpg" alt="" />
-        <div className='absolute inset-0 bg-gradient-to-b from-[#080b12]/50 via-transparent to-[#080b12]/80 lg:bg-gradient-to-r lg:from-[#080b12]/40 lg:via-transparent lg:to-transparent'></div>
+        <div className='absolute inset-0 bg-linear-to-b from-[#080b12]/50 via-transparent to-[#080b12]/80 lg:bg-linear-to-r lg:from-[#080b12]/40 lg:via-transparent lg:to-transparent'></div>
         <div className='relative z-10 flex aspect-square w-[min(68vw,340px)] items-center justify-center rounded-full bg-black/25 p-[3%] shadow-2xl shadow-black/50 sm:w-[min(62vw,430px)] lg:w-[min(76%,620px)]'>
           <div className='relative h-full w-full overflow-hidden rounded-full border border-white/20 bg-white/10 shadow-[inset_0_0_50px_rgba(0,0,0,0.5)]'>
             <img className={`${audio ? 'cd_animation' : ''} h-full w-full object-cover`} src={CdArray[cdIndex] || 'https://i.pinimg.com/736x/3f/e3/46/3fe346a222dc8a9deb1cc43c95f7e6bc.jpg'} alt="" />
