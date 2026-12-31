@@ -141,7 +141,9 @@ const Home = () => {
 
         if (state.isPlaying) {
           try {
-            await audioElement.play();
+            setTimeout(async () => {
+              await audioElement.play();
+            }, Math.max(0, state.delay - Date.now()))
           } catch (error) {
             console.error("Audio playback failed:", error);
           }
@@ -175,36 +177,20 @@ const Home = () => {
 
   const playAudio = async () => {
 
-    if (!audio) return;
+    const audioElement = audioRef.current;
 
-    try {
-      const audioElement = audioRef.current
+    if (!audioElement || !audio) return;
 
-      socket.emit("play-audio", audioElement.currentTime);
-      const startAfter = delay - Date.now()
-
-      setTimeout(async () => {
-        await audioElement.play();
-        setPlayState(true);
-
-      }, Math.max(0, startAfter))
-
-
-    } catch (error) {
-      console.error("Unable to play audio:", error);
-    }
+    socket.emit("play-audio", audioElement.currentTime);
   };
 
 
   const pauseAudio = () => {
-    const audio = audioRef.current;
+    const audioElement = audioRef.current;
 
-    if (!audio) return;
+    if (!audioElement) return;
 
-    audio.pause();
-
-    socket.emit("pause-audio", audio.currentTime);
-    setPlayState(false);
+    socket.emit("pause-audio", audioElement.currentTime);
   };
 
   const getListeners = () => {

@@ -4,7 +4,7 @@ import audioService from "../service/audio.service.js";
 const audioHandler = (audioNamespace, socket) => {
 
     socket.on("join-room", (roomId, callback) => {
-        
+
         console.log("Join Room Event Received:", roomId);
         if (typeof roomId !== "string" || !roomId.trim()) {
             return callback?.({
@@ -23,7 +23,7 @@ const audioHandler = (audioNamespace, socket) => {
         const state = audioService.getPlayBackState(roomId);
 
         console.log("Check state in handler : ", state);
-        
+
 
         socket.emit("audio-state", state);
 
@@ -34,7 +34,7 @@ const audioHandler = (audioNamespace, socket) => {
         })
     })
 
-    socket.on("get-listeners" , async()=>{
+    socket.on("get-listeners", async () => {
         console.log("listeners working ")
         const roomId = socket.data.roomId;
         const sockets = await audioNamespace.in(roomId).fetchSockets();
@@ -48,7 +48,7 @@ const audioHandler = (audioNamespace, socket) => {
 
     socket.on("get-state", () => {
         const roomId = socket.data.roomId;
-        if(!roomId) return;
+        if (!roomId) return;
         const state = audioService.getPlayBackState(roomId);
         audioNamespace.to(roomId).emit("audio-state", state);
     })
@@ -60,7 +60,7 @@ const audioHandler = (audioNamespace, socket) => {
         if (!roomId || !Number.isFinite(position) || position < 0) {
             return
         }
-        const delay = Date.now() + 4000;
+        const delay = Date.now() + 5000;
         const state = audioService.updatePlayBackState(roomId, {
             isPlaying: true,
             position,
@@ -76,10 +76,11 @@ const audioHandler = (audioNamespace, socket) => {
         if (!roomId || !Number.isFinite(position) || position < 0) {
             return
         }
-
+        const delay = Date.now() + 5000;
         const state = audioService.updatePlayBackState(roomId, {
             isPlaying: false,
-            position
+            position,
+            delay
         });
 
         audioNamespace.to(roomId).emit("audio-state", state);
