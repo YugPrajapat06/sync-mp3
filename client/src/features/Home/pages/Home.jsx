@@ -21,6 +21,7 @@ const Home = () => {
 
   const audioInput = useRef(null)
   const audioRef = useRef(null)
+  const playTimeoutRef = useRef(null);
 
   const [cdIndex, setCdIndex] = useState(0)
   const [listeners, setListeners] = useState(1)
@@ -31,6 +32,7 @@ const Home = () => {
   const [joined, setJoined] = useState(false)
   const [connected, setConnected] = useState(false)
   const [playState, setPlayState] = useState(false)
+  const [state, setState] = useState(null)
 
   const { user } = useSelector((state) => state.auth)
   const { currentRoom } = useSelector((state) => state.room)
@@ -103,7 +105,8 @@ const Home = () => {
     }
 
     const handleAudioState = (state) => {
-      console.log("Audio State:", state);
+      // console.log("Audio State:", state);
+      setState(state)
       setPlayState(state.isPlaying);
       setListeners(state.listeners)
       setDelay(state.delay)
@@ -139,38 +142,61 @@ const Home = () => {
 
         audioElement.currentTime = targetPosition;
 
-        const remainingTime = Math.max(0, state.delay - Date.now());
-        if (state.isPlaying) {
-          setTimeout(async () => {
-            try {
-              await audioElement.play();
-            } catch (error) {
-              console.error("Audio playback failed:", error);
-            }
-          }, remainingTime);
-        } else {
-          setTimeout(async () => {
-            try {
-              await audioElement.pause();
-            } catch (error) {
-              console.error("Audio playback failed:", error);
-            }
-          }, remainingTime);
-        }
+        
       };
 
       audioElement.load();
     };
 
+    const handleStart = (delay) => {
+      const audioElement = audioRef.current;
+      if(!audioElement) return;
+
+      clearTimeout(playTimeoutRef.current)
+      
+      const remainingTime = Math.max(0, delay - Date.now())
+
+      playTimeoutRef.current = setTimeout(async ()=>{
+        try {
+          await audioElement.play();
+          
+        } catch (error) {
+          console.error("Audio playback failed:", error);
+        }
+      },remainingTime)
+    }
+
+    const handleStop = (delay) => {
+      const audioElement = audioRef.current;
+      if(!audioElement) return;
+
+      clearTimeout(playTimeoutRef.current)
+
+      const remainingTime = Math.max(0, delay - Date.now())
+
+      playTimeoutRef.current = setTimeout(async ()=>{
+        try {
+          audioElement.pause();
+          
+        } catch (error) {
+          console.error("Audio pause failed:", error);
+        }
+      }, remainingTime)
+    }
+
     socket.on("connect", handleConnect);
     socket.on("disconnect", handleDisconnect);
     socket.on("audio-state", handleAudioState);
+    socket.on("start", handleStart)
+    socket.on("stop", handleStop)
 
     socket.connect()
     return () => {
       socket.off("connect", handleConnect);
       socket.off("disconnect", handleDisconnect);
       socket.off("audio-state", handleAudioState);
+      socket.off("start", handleStart);
+      socket.off("stop", handleStop);
       socket.disconnect();
     }
   }, [])

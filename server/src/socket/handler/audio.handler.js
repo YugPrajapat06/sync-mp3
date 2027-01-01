@@ -68,6 +68,7 @@ const audioHandler = (audioNamespace, socket) => {
         });
 
         audioNamespace.to(roomId).emit("audio-state", state);
+        audioNamespace.to(roomId).emit("start", delay)
     })
 
     socket.on("pause-audio", (position) => {
@@ -84,6 +85,7 @@ const audioHandler = (audioNamespace, socket) => {
         });
 
         audioNamespace.to(roomId).emit("audio-state", state);
+        audioNamespace.to(roomId).emit("stop", delay)
     })
 
     socket.on("seek-audio", (position) => {
